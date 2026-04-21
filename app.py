@@ -68,7 +68,7 @@ def inject_css():
             color: #000000 !important;
         }
 
-        
+       
         .app-card {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
@@ -76,7 +76,7 @@ def inject_css():
             padding: 1rem 1.1rem;
         }
 
-        
+       
         div[data-testid="stMetric"] {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
@@ -151,7 +151,7 @@ def clean_boolean_text(x):
 
 def find_header_row(df_raw):
     for idx, row in df_raw.iterrows():
-        values = " | ".join(row.astype(str).tolist())
+        values = " | ".join(map(str, row.values))
         if "CIO Name" in values or "CIO Category" in values:
             return idx
     return None
@@ -165,7 +165,7 @@ def load_csv(uploaded_file):
 
     if header_row_index is None:
         raise ValueError(
-            "could not find the header row. update TARGET_COLUMNS or upload the correct file."
+            "Could not find the header row. Update TARGET_COLUMNS or upload the correct file."
         )
 
     df_full = pd.read_csv(io.BytesIO(raw_bytes), header=header_row_index)
@@ -226,7 +226,7 @@ def audit_dataframe(df):
         if missing_requested or missing_allocated:
             row_issues.append(
                 {
-                    "Issue Type": "missing Amount",
+                    "Issue Type": "Missing Critical Amount",
                     "Severity": "Error",
                     "Message": "Missing 'Amount Requested' or 'Amount Allocated'.",
                 }
