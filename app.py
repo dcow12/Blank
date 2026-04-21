@@ -38,10 +38,7 @@ def inject_css():
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
 
-        /* =========================
-           GLOBAL FONT (PIXELIFY ONLY)
-           EXCLUDE UPLOADER
-        ========================== */
+        
         html, body, .stApp,
         .stApp *:not([data-testid="stFileUploader"] * ) {
             font-family: "Pixelify Sans", cursive !important;
@@ -57,9 +54,7 @@ def inject_css():
             color: #000000 !important;
         }
 
-        /* =========================
-           FILE UPLOADER (DEFAULT FONT ONLY)
-        ========================== */
+        
         section[data-testid="stFileUploader"] {
             background: #ffffff !important;
             border: 2px dashed #d1d5db !important;
@@ -73,9 +68,7 @@ def inject_css():
             color: #000000 !important;
         }
 
-        /* =========================
-           CARDS
-        ========================== */
+        
         .app-card {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
@@ -83,9 +76,7 @@ def inject_css():
             padding: 1rem 1.1rem;
         }
 
-        /* =========================
-           METRICS
-        ========================== */
+        
         div[data-testid="stMetric"] {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
@@ -93,18 +84,14 @@ def inject_css():
             padding: 0.8rem 1rem;
         }
 
-        /* =========================
-           DATAFRAME
-        ========================== */
+        
         div[data-testid="stDataFrame"] {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
             overflow: hidden;
         }
 
-        /* =========================
-           BUTTONS
-        ========================== */
+        
         .stDownloadButton button,
         .stButton button {
             border-radius: 10px;
@@ -178,7 +165,7 @@ def load_csv(uploaded_file):
 
     if header_row_index is None:
         raise ValueError(
-            "Could not find the header row. Update TARGET_COLUMNS or upload the correct file."
+            "could not find the header row. update TARGET_COLUMNS or upload the correct file."
         )
 
     df_full = pd.read_csv(io.BytesIO(raw_bytes), header=header_row_index)
@@ -239,7 +226,7 @@ def audit_dataframe(df):
         if missing_requested or missing_allocated:
             row_issues.append(
                 {
-                    "Issue Type": "Missing Critical Amount",
+                    "Issue Type": "missing Amount",
                     "Severity": "Error",
                     "Message": "Missing 'Amount Requested' or 'Amount Allocated'.",
                 }
